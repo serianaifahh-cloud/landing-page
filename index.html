@@ -1,0 +1,724 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kecirengan - Camilan Favoritmu</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #FFF8EF;
+            color: #493326;
+        }
+
+        /* NAVBAR */
+        nav {
+            background: #FFF8EF;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            border-bottom: 1px solid #eadbc9;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            color: #A94F2D;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #493326;
+            margin-left: 22px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        nav a:hover {
+            color: #D66A37;
+        }
+
+        /* HERO */
+        .hero {
+            padding: 65px 8%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 35px;
+            background: #F5E5D3;
+            min-height: 480px;
+        }
+
+        .hero-text {
+            max-width: 520px;
+        }
+
+        .label {
+            display: inline-block;
+            background: #E9B96D;
+            color: #653A22;
+            padding: 9px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-size: 53px;
+            line-height: 1.1;
+            color: #963F25;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            line-height: 1.8;
+            color: #705442;
+            margin-bottom: 25px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #A94F2D;
+            color: white;
+            padding: 14px 25px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .btn:hover {
+            background: #81391F;
+        }
+
+        .hero img {
+            width: 43%;
+            max-width: 450px;
+            height: 330px;
+            object-fit: cover;
+            border-radius: 45% 45% 20px 20px;
+            border: 8px solid #FFF8EF;
+        }
+
+        /* MENU */
+        .menu {
+            padding: 75px 10%;
+            text-align: center;
+        }
+
+        .judul {
+            color: #963F25;
+            font-size: 35px;
+            margin-bottom: 10px;
+        }
+
+        .subjudul {
+            color: #806653;
+            margin-bottom: 40px;
+        }
+
+        .produk {
+            display: flex;
+            align-items: center;
+            gap: 35px;
+            text-align: left;
+            background: white;
+            padding: 22px;
+            border-radius: 22px;
+            margin-bottom: 28px;
+            box-shadow: 0 5px 18px #e8d9ca;
+        }
+
+        .produk img {
+            width: 260px;
+            height: 210px;
+            object-fit: cover;
+            border-radius: 16px;
+        }
+
+        .produk-info h3 {
+            color: #963F25;
+            font-size: 25px;
+            margin-bottom: 12px;
+        }
+
+        .produk-info p {
+            line-height: 1.7;
+            color: #705442;
+            margin-bottom: 15px;
+        }
+
+        .harga {
+            color: #A94F2D;
+            font-size: 21px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        button {
+            background: #A94F2D;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background: #81391F;
+        }
+
+        /* KEUNGGULAN */
+        .unggulan {
+            background: #F5E5D3;
+            padding: 60px 8%;
+            text-align: center;
+        }
+
+        .unggulan h2 {
+            color: #963F25;
+            margin-bottom: 30px;
+            font-size: 32px;
+        }
+
+        .fitur {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .fitur div {
+            background: #FFF8EF;
+            padding: 25px;
+            border-radius: 18px;
+            width: 220px;
+        }
+
+        .fitur h3 {
+            color: #A94F2D;
+            margin-bottom: 10px;
+        }
+
+        /* TENTANG */
+        .tentang {
+            padding: 65px 12%;
+            text-align: center;
+        }
+
+        .tentang h2 {
+            color: #963F25;
+            margin-bottom: 18px;
+        }
+
+        .tentang p {
+            line-height: 1.8;
+            color: #705442;
+        }
+
+        /* KERANJANG */
+        .keranjang {
+            padding: 55px 10%;
+            background: #F5E5D3;
+            text-align: center;
+        }
+
+        .keranjang h2 {
+            color: #963F25;
+            margin-bottom: 20px;
+        }
+
+        .keranjang input,
+        .keranjang textarea {
+            display: block;
+            width: 100%;
+            max-width: 450px;
+            padding: 13px;
+            margin: 12px auto;
+            border: 1px solid #d7bda6;
+            border-radius: 10px;
+            font-family: Arial;
+        }
+
+        /* NOTIFIKASI */
+        .notifikasi {
+            background: #E5F1DF;
+            color: #41633B;
+            padding: 13px;
+            border-radius: 10px;
+            margin: 15px auto;
+            max-width: 450px;
+            display: none;
+            font-weight: bold;
+        }
+
+        /* ITEM KERANJANG */
+        .item-keranjang {
+            background: white;
+            padding: 15px;
+            border-radius: 12px;
+            margin: 12px auto;
+            max-width: 450px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            text-align: left;
+        }
+
+        .aksi {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .aksi button {
+            padding: 8px 11px;
+            font-size: 12px;
+        }
+
+        .hapus {
+            background: #B83D32;
+        }
+
+        .hapus:hover {
+            background: #8D2922;
+        }
+
+        #total {
+            margin: 20px 0;
+            color: #963F25;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #493326;
+            color: #FFF8EF;
+            text-align: center;
+            padding: 25px;
+            line-height: 1.8;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 700px) {
+
+            nav {
+                padding: 17px 5%;
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+
+            nav a {
+                margin-left: 8px;
+                font-size: 12px;
+            }
+
+            .hero {
+                flex-direction: column;
+                text-align: center;
+                padding: 50px 7%;
+            }
+
+            .hero h1 {
+                font-size: 40px;
+            }
+
+            .hero img {
+                width: 100%;
+                height: 260px;
+            }
+
+            .produk {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .produk img {
+                width: 100%;
+                height: 230px;
+            }
+
+            .item-keranjang {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .aksi {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav>
+        <div class="logo">KECIRENGAN.</div>
+
+        <div>
+            <a href="#beranda">Beranda</a>
+            <a href="#menu">Menu</a>
+            <a href="#tentang">Tentang</a>
+            <a href="#kontak">Kontak</a>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero" id="beranda">
+
+        <div class="hero-text">
+            <span class="label">CAMILAN FAVORITMU!</span>
+
+            <h1>NGEMIL ENAK, MOOD JADI ASIK!</h1>
+
+            <p>
+                Nikmati cireng dengan rasa creamy dan mentai
+                yang bikin waktu santaimu makin seru.
+                Rasanya enak, harganya bersahabat!
+            </p>
+
+            <a href="#menu" class="btn">Jelajahi Menu →</a>
+        </div>
+
+        <img src="mentaii.jpeg" alt="Cireng Mentai">
+
+    </section>
+
+    <!-- MENU -->
+    <section class="menu" id="menu">
+
+        <h2 class="judul">MENU FAVORIT</h2>
+
+        <p class="subjudul">
+            Pilih camilan yang cocok untuk menemani harimu!
+        </p>
+
+        <!-- PRODUK 1 -->
+        <div class="produk">
+
+            <img src="mentaii.jpeg" alt="Cireng Mentai">
+
+            <div class="produk-info">
+
+                <h3>Cireng Mentai</h3>
+
+                <p>
+                    Cireng dengan saus mentai yang lezat,
+                    memiliki perpaduan rasa gurih dan creamy
+                    yang cocok untuk menemani waktu santai.
+                </p>
+
+                <div class="harga">Rp15.000</div>
+
+                <button onclick="tambahKeranjang('Cireng Mentai', 15000)">
+                    + Tambah ke Keranjang
+                </button>
+
+            </div>
+        </div>
+
+        <!-- PRODUK 2 -->
+        <div class="produk">
+
+            <img src="kuahkeju.jpeg" alt="Cireng Kuah Creamy">
+
+            <div class="produk-info">
+
+                <h3>Cireng Kuah Creamy</h3>
+
+                <p>
+                    Cireng dengan kuah creamy keju yang gurih
+                    dan lezat. Cocok dinikmati saat ingin
+                    camilan yang hangat dan nikmat.
+                </p>
+
+                <div class="harga">Rp15.000</div>
+
+                <button onclick="tambahKeranjang('Cireng Kuah Creamy', 15000)">
+                    + Tambah ke Keranjang
+                </button>
+
+            </div>
+        </div>
+
+    </section>
+
+    <!-- KEUNGGULAN -->
+    <section class="unggulan">
+
+        <h2>KENAPA PILIH KECIRENGAN?</h2>
+
+        <div class="fitur">
+
+            <div>
+                <h3>Rasa Lezat</h3>
+                <p>Perpaduan rasa yang cocok untuk camilan.</p>
+            </div>
+
+            <div>
+                <h3>Harga Bersahabat</h3>
+                <p>Nikmat tanpa harus mengeluarkan banyak uang.</p>
+            </div>
+
+            <div>
+                <h3>Praktis</h3>
+                <p>Mudah dipesan untuk menemani waktu santai.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- TENTANG -->
+    <section class="tentang" id="tentang">
+
+        <h2>TENTANG KECIRENGAN</h2>
+
+        <p>
+            Kecirengan merupakan usaha camilan yang menawarkan
+            Cireng Mentai dan Cireng Kuah Creamy dengan rasa
+            yang lezat dan harga terjangkau. Kami ingin
+            menghadirkan camilan yang cocok dinikmati oleh
+            semua kalangan, terutama pelajar dan anak muda.
+        </p>
+
+    </section>
+
+    <!-- KERANJANG -->
+    <section class="keranjang" id="kontak">
+
+        <h2>KERANJANG PESANAN</h2>
+
+        <div id="notifikasi" class="notifikasi"></div>
+
+        <div id="daftarKeranjang">
+            Keranjang masih kosong.
+        </div>
+
+        <h3 id="total">Total: Rp0</h3>
+
+        <input
+            type="text"
+            id="nama"
+            placeholder="Nama pembeli"
+        >
+
+        <textarea
+            id="catatan"
+            placeholder="Catatan pesanan (opsional)"
+        ></textarea>
+
+        <button type="button" onclick="checkout()">
+            Pesan via WhatsApp
+        </button>
+
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+
+        <h3>KECIRENGAN.</h3>
+
+        <p>Teman ngemil paling pas!</p>
+
+        <p>© 2026 Kecirengan. All Rights Reserved.</p>
+
+    </footer>
+
+    <script>
+
+        let keranjang = [];
+
+        // MENAMBAHKAN PRODUK
+        function tambahKeranjang(nama, harga) {
+
+            let produk = keranjang.find(
+                item => item.nama === nama
+            );
+
+            if (produk) {
+                produk.jumlah++;
+            } else {
+                keranjang.push({
+                    nama: nama,
+                    harga: harga,
+                    jumlah: 1
+                });
+            }
+
+            tampilkanKeranjang();
+
+            let notifikasi =
+                document.getElementById("notifikasi");
+
+            notifikasi.innerHTML =
+                nama + " berhasil ditambahkan ke keranjang!";
+
+            notifikasi.style.display = "block";
+        }
+
+        // MENAMPILKAN KERANJANG
+        function tampilkanKeranjang() {
+
+            let daftar =
+                document.getElementById("daftarKeranjang");
+
+            let total = 0;
+
+            daftar.innerHTML = "";
+
+            if (keranjang.length === 0) {
+                daftar.innerHTML = "Keranjang masih kosong.";
+            }
+
+            keranjang.forEach((item, index) => {
+
+                let subtotal = item.harga * item.jumlah;
+
+                total += subtotal;
+
+                daftar.innerHTML += `
+                    <div class="item-keranjang">
+
+                        <div>
+                            <b>${item.nama}</b><br>
+
+                            Rp${item.harga.toLocaleString("id-ID")}
+                            x ${item.jumlah}
+
+                            <br>
+
+                            <b>
+                                Subtotal:
+                                Rp${subtotal.toLocaleString("id-ID")}
+                            </b>
+                        </div>
+
+                        <div class="aksi">
+
+                            <button
+                                onclick="ubahJumlah(${index}, -1)">
+                                -
+                            </button>
+
+                            <button
+                                onclick="ubahJumlah(${index}, 1)">
+                                +
+                            </button>
+
+                            <button
+                                class="hapus"
+                                onclick="hapusProduk(${index})">
+                                Hapus
+                            </button>
+
+                        </div>
+
+                    </div>
+                `;
+            });
+
+            document.getElementById("total").innerHTML =
+                "Total: Rp" + total.toLocaleString("id-ID");
+        }
+
+        // MENGUBAH JUMLAH PRODUK
+        function ubahJumlah(index, angka) {
+
+            keranjang[index].jumlah += angka;
+
+            if (keranjang[index].jumlah <= 0) {
+                hapusProduk(index);
+                return;
+            }
+
+            tampilkanKeranjang();
+        }
+
+        // MENGHAPUS PRODUK
+        function hapusProduk(index) {
+
+            let nama = keranjang[index].nama;
+
+            keranjang.splice(index, 1);
+
+            tampilkanKeranjang();
+
+            let notifikasi =
+                document.getElementById("notifikasi");
+
+            notifikasi.innerHTML =
+                nama + " berhasil dihapus dari keranjang!";
+
+            notifikasi.style.display = "block";
+        }
+
+        // CHECKOUT WHATSAPP
+        function checkout() {
+
+            let nama =
+                document.getElementById("nama").value.trim();
+
+            let catatan =
+                document.getElementById("catatan").value.trim();
+
+            if (nama === "") {
+                alert("Masukkan nama pembeli terlebih dahulu!");
+                return;
+            }
+
+            if (keranjang.length === 0) {
+                alert("Keranjang masih kosong!");
+                return;
+            }
+
+            let pesan = "Halo, saya ingin memesan:\n\n";
+
+            let total = 0;
+
+            keranjang.forEach(item => {
+
+                let subtotal = item.harga * item.jumlah;
+
+                total += subtotal;
+
+                pesan += item.nama + " x " + item.jumlah +
+                    " = Rp" + subtotal.toLocaleString("id-ID") + "\n";
+            });
+
+            pesan += "\nTotal: Rp" +
+                total.toLocaleString("id-ID");
+
+            pesan += "\nNama: " + nama;
+
+            if (catatan !== "") {
+                pesan += "\nCatatan: " + catatan;
+            }
+
+            let nomorWhatsApp = "6288213451237";
+
+            let linkWA = "https://wa.me/" + nomorWhatsApp +
+                "?text=" + encodeURIComponent(pesan);
+
+            window.location.href = linkWA;
+        }
+
+    </script>
+
+</body>
+</html>
